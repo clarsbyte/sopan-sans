@@ -25,6 +25,7 @@ const Film = (() => {
     return { all, at: before.length, word: soft, marked: soft !== swear };
   }
   function select(a, b) { push({ sel: [a, b] }); T += .34; }
+  const beat = (n = 1) => { T = Math.ceil(T * 2 / n - 1e-6) * n / 2; };      // the music is 120 beats a minute, and every swap lands on one
   function type(before, bad, after, why) {
     if (states.length) { quiet(); select(0, 1e3); }
     line++; [pre, raw, post, swear] = ["", "", "", bad];
@@ -33,7 +34,7 @@ const Film = (() => {
     keys(before, c => pre += c);
     keys(bad, c => raw += c);
     if (!bad) return;
-    const done = T; keys(after, c => post += c); T = Math.max(done + .42, T + .15);
+    const done = T; keys(after, c => post += c); T = Math.max(done + .42, T + .15); beat();
     morphs.push({ t: T, line, red: done, from: { word: bad }, to: now });
     frames.push({ t: T, text: before + now.word + after });
     T += ROLL + .1; note(why); T += 1.15;
@@ -45,11 +46,11 @@ const Film = (() => {
     let typed = "";
     frames.push({ t: T, text: fresh + rest + now.word + post });
     for (const c of fresh) { typed += c; pre = typed + rest; push({ caret: typed.length }); T += KEY * 1.1; }
-    T += .22; morphs.push({ t: T, line, from: last, to: now }); T += ROLL + .15; note(why); T += 1.4;
+    T += .22; beat(); morphs.push({ t: T, line, from: last, to: now }); T += ROLL + .15; note(why); T += 1.4;
   }
   let DURATION = 0;
   function write() {
-    pre = "Sopan Sans"; frames.push({ t: 0, jump: true, text: pre }); push(); note("sopan means polite in Indonesian"); T = 1.2;
+    pre = "Sopan Sans"; frames.push({ t: 0, jump: true, text: pre }); push(); note("sopan means polite in Indonesian"); T = 2;
     type("kok gitu ", "anjir", "", "slang, like “bro”");
     type("wkwk ah ", "anjing", " lu", "joking");
     edit("wkwk", "gue marah.", "same words, but angry");
@@ -60,8 +61,8 @@ const Film = (() => {
     type("", "shit", " i forgot my keys", "oops");
     type("this ", "shit", " is annoying", "same swear, but here it’s a thing");
     type("this is so ", "fucking", " good", "excited");
-    type("Sopan Sans", "", "", ""); T += .1; note("sopan means polite in Indonesian"); T = states.at(-1).t + 2.2;
-    DURATION = Math.round(T * FPS) / FPS;
+    type("Sopan Sans", "", "", ""); T += .1; note("sopan means polite in Indonesian"); T = states.at(-1).t + 2.2; beat(4);
+    DURATION = T;
   }
 
   // ---- drawing

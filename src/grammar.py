@@ -63,7 +63,7 @@ CLAUSES = {
             (["kampret"], """{S} terbang malem malem|{S} sama kelelawar|ada {S} di gua"""),
         ],
         "WOW": [
-            (EXCL, """{S} {adj}|{S} {adj}|{S} {good}|{S} {good}|{S} {adj} {bgt}|{S} {adj} {thing}nya|{S} {adj} {bgt} {thing}nya|{S} {good} {bgt}|{S} {adj} {bgt} {thing}|{S} serius|{S} beneran|{S} kaget gue|{S} kok bisa|{S} gila sih|{S} gokil|{S} {thing}nya {good} {bgt}|{S} gue baru tau|{S} gue baru sadar|{S} gue menang|{S} gue lulus|{S} gue keterima|{S} dapet diskon|{S} parah {bgt}|{S} sumpah|{S} demi apa|{S} apaan tuh|{S} ada artis|{S} merinding gue|{S} plot twist {bgt}|{S} {good} abis|{S} mantap jiwa|{S} akhirnya libur|{S} jadi juga|{S} itu siapa|{S} {thing} naik lagi|{S} udah jam segini|{S} hujan deres {bgt}|{S} dia nembak gue|{S} dia dateng|{S} mereka jadian|{S} masa sih|{S} ternyata dia|{S} gol|{S} cepet {bgt}|{S} rame {bgt}|{S} tinggi {bgt}|wah {S} {good} {bgt}|eh {S} serius {you}|eh {S} liat deh|gila {S} {good} {bgt}|{S} ini {good}|{S} {adj}nya|{S} {good} juga {you}|{S} {good} {bgt} {you}"""),
+            (EXCL, """{S} {wadj}|{S} {wadj}|{S} {good}|{S} {good}|{S} {wadj} {bgt}|{S} {wadj} {thing}nya|{S} {wadj} {bgt} {thing}nya|{S} {good} {bgt}|{S} {wadj} {bgt} {thing}|{S} serius|{S} beneran|{S} kaget gue|{S} kok bisa|{S} gila sih|{S} gokil|{S} {thing}nya {good} {bgt}|{S} gue baru tau|{S} gue baru sadar|{S} gue menang|{S} gue lulus|{S} gue keterima|{S} dapet diskon|{S} parah {bgt}|{S} sumpah|{S} demi apa|{S} apaan tuh|{S} ada artis|{S} merinding gue|{S} plot twist {bgt}|{S} {good} abis|{S} mantap jiwa|{S} akhirnya libur|{S} jadi juga|{S} itu siapa|{S} {thing} naik lagi|{S} udah jam segini|{S} hujan deres {bgt}|{S} dia nembak gue|{S} dia dateng|{S} mereka jadian|{S} masa sih|{S} ternyata dia|{S} gol|{S} cepet {bgt}|{S} rame {bgt}|{S} tinggi {bgt}|wah {S} {good} {bgt}|eh {S} serius {you}|eh {S} liat deh|gila {S} {good} {bgt}|{S} ini {good}|{S} {wadj}nya|{S} {good} juga {you}|{S} {good} {bgt} {you}"""),
         ],
         "TAG": [
             (EXCL, """kok gitu {S}|kok bisa {S}|kok gini {S}|{adj} {bgt} {S}|{adj} {bgt} {S} {thing}nya|{thing}nya {adj} {bgt} {S}|gue {adj} {bgt} {S}|iya {S}|iya juga {S}|iya bener {S}|gue juga {S}|sama {S}|gue baru tau {S}|serius {S}|beneran {S}|masa sih {S}|ah {S}|yah {S}|lah {S}|hah {S}|nah {S}|gila {S}|gimana sih {S}|gimana dong {S}|ngapain {S}|apaan {S}|apa sih {S}|apaan tuh {S}|siapa tuh {S}|kenapa {S}|kenapa ya {S}|ayo {S}|yuk {S}|gas {S}|santai {S}|bentar {S}|tunggu {S}|gue pulang dulu {S}|gue otw {S}|gue {neg} tau {S}|gue {neg} ngerti {S}|{neg} gitu {S}|{neg} mau {S}|jangan lupa {S}|males gue {S}|gue lagi makan {S}|mana ada {S}|bisa gitu {S}|ada ada aja {S}|kan udah gue bilang {S}|besok senin {S}|sumpah {S}|demi {S}|jauh juga {S}|lumayan {S}|{good} juga {S}|udah malem {S}|gue baru bangun {S}|kangen gue {S}|harus gimana {S}|jadi {neg} {S}|terus gimana {S}|oh gitu {S}"""),
@@ -219,9 +219,100 @@ gue {fond} {bgt} sama {you}|gue {fond} sama {you}|{fond} gue sama {you}|{fond} {
 {treat} dong|{treat} gue dong|sini gue {treat}|makasih udah {treat}|makasih ya udah {treat} gue|kapan {treat} gue|nanti gue {treat}|asik ada yang {treat}|makasih ya|makasih {bgt}|makasih kadonya|makasih udah dateng|makasih udah nemenin
 cie {win}|cie yang {win}|selamat {win}|selamat ya udah {win}|akhirnya {win} juga {you}|{win} gak bilang bilang|gak nyangka {you} {win}|semoga {win}|sini peluk|peluk dulu sini|muach|sukses terus ya|sehat selalu ya|{you} bisa aja|bisa aja bikin gue seneng|anjay {nice}|eh ketauan|ketauan ya {you}|modus {bgt} {you}"""
 
+CONTEXT["id"]["MAD"] += """
+{you} malah {hang} sama dia|{you} malah {hang}|gue nunggu {you} {span}|gue nungguin kabar {you} {span}|{you} {neg} {reply}|{you} {neg} pernah {reply}|{you} {neg} {reply} sama sekali|chat gue {neg} dibales|{you} malah ngilang|katanya {you} mau dateng|{you} udah janji|{you} diem aja|{you} pura pura {neg} tau|{you} malah nyalahin gue"""
+
+# Longer messages. Everyday sentences that carry no mood, put before or after a clause of ANY
+# meaning, so ordinary words ("still", "udah", "bulan") stop pointing at one meaning and the
+# swear's own clause decides.
+SLOTS |= {
+    "wadj": [a for a in SLOTS["adj"] if a not in "capek ngantuk laper pusing males sakit kesel sedih bosen".split()],
+    # English
+    "eperson": "my mom|my dad|my sister|my brother|my roommate|my friend|my boss|my cousin|my teacher|my girlfriend|my husband|the manager|the guy|the lady at the front|everyone|someone|she|he|they|we|i|i|i|we".split("|"),
+    "edid": "went to the store|came home late|made breakfast|called the bank|cooked dinner|watched a show|bought a new {eobj}|ordered a {eobj}|finished the report|opened the {eobj}|opened the box|cleaned the kitchen|started a new job|talked about the {eobj}|took the train|drove for {espan}|waited for {espan}|stayed up all night|worked on the project|looked at the {eobj}|asked about the {eobj}|tried to fix the {eobj}|went out for lunch|sat there for {espan}|walked home|sent the email|paid the bill|raised the rent|got engaged|had a meeting|read the whole thing|tried the new place|went to bed early|planned the trip|got back from vacation|signed up for a class|left the party|told me about it|told us to wait|said it would be ready|picked up the kids|played a few games".split("|"),
+    "edoing": "working on this|working on this project|working on the {eobj}|studying|waiting|waiting in line|waiting for the {eobj}|trying to fix the {eobj}|saving up|looking for a job|cooking|driving|cleaning|writing|sitting here|thinking about it|practicing|learning this|reading|packing|building this".split("|"),
+    "espan": "two hours|three hours|an hour|six hours|ten minutes|half an hour|weeks|months|days|a week|two weeks|three days|years|a year|the whole day|all day|so long|a while".split("|"),
+    "ewhen": "yesterday|today|last night|last week|last month|this morning|this week|on monday|on friday|at the party|after work|after lunch|before class|at work|at home|at the office|at school|for the first time|all day|again|twice|already|over the weekend|a few days ago|right now|tonight".split("|"),
+    "eobj": "laptop|phone|printer|computer|car|heater|fridge|door|window|screen|wifi|app|website|server|code|file|bus|train|elevator|store|order|package|machine|tv|key|charger|chair|bed|sink|shower|light|battery|camera|bike|bill|form|report|homework|project|line|update|password|game|coffee|oven|landlord|school|weather|traffic|neighborhood|internet|toilet|speaker|keyboard|mouse|desk".split("|"),
+    "eis": "is broken|is broken too|was closed|is closed|is not working|does not work|still does not work|stopped working|stopped again|won't open|won't turn on|won't start|is driving me crazy|is driving me insane|drives me nuts|is so {eadj}|is {eadj}|was {eadj}|is too {eadj}|keeps crashing|keeps breaking|broke again|broke|died again|is gone|is cracked|is stuck|is late again|came late|is acting up|never works|takes forever|froze again|fell apart|makes no sense|is everywhere|is still here|needs to go|is making noise|is killing me|ruined my day|was sold out|is finally here|is finally done|costs too much|costs a lot|was on sale".split("|"),
+    "ejoin": "and|and|and then|but|but|so|because|then|and now|and today|but now|when|after that|while|and still|even though|since|plus".split("|"),
+    "eopen": "honestly|so|anyway|ok so|to be honest|i swear|i think|you know|basically|actually|look|well|also|listen|like|guys|not gonna lie|for real|i guess|apparently|seriously|literally".split("|"),
+    "ebad": "it still failed|it failed again|it still does not work|nothing works|i tried everything|i have to start over|i have to do it again|the {eobj} {ebroke}|my {eobj} {ebroke}|i burned the rice|i burned dinner|i lost the file|i lost everything|i missed the {eobj}|they rejected me|we lost again|i ran out of time|i forgot to save it|i forgot to pay the {eobj}|i can't find it|now it's gone|it broke again|it crashed again|i failed|i have no money left|i was too late|they said no|they cancelled it|i left it at home|the deadline moved|i dropped it|i have to pay for it|i got the wrong one|it didn't work|it was all for nothing|i still can't {edo}|now i can't {edo}|i overslept".split("|"),
+    "ebroke": "broke|broke again|died|crashed|froze|stopped working|is broken|is gone|got stuck|won't start|fell".split("|"),
+    "edo": "sleep|fix it|find it|open it|log in|finish it|get in|do it|go home|print it|understand it|focus".split("|"),
+    # Indonesian
+    "iperson": "gue|gue|gue|gue|kita|kita|temen gue|nyokap gue|bokap gue|adek gue|kakak gue|dia|dia|mereka|orang orang|bos gue|dosen gue|temen kosan gue|pacar gue|sepupu gue|abang ojeknya|mbaknya|semua orang".split("|"),
+    "idid": "ke pasar|ke kampus|ke rumah nenek|ke kantor|pulang kerja|pulang kampung|pergi ke mall|naik kereta|naik motor|naik ojek|beli {iobj} baru|beli {iobj}|jual {iobj}|benerin {iobj}|nyari {iobj}|pesen {iobj}|bawa {iobj}|pinjem {iobj}|masak di rumah|makan di warung|mampir ke warung|nonton film|ngerjain tugas|ngerjain ini|kerjain ini|kerja dari rumah|belajar buat ujian|nabung|nunggu {span}|nunggu di stasiun|nunggu bus|tidur bentar|bangun pagi|begadang|berangkat pagi|mandi|nyuci baju|beres beres kamar|cerita soal {iobj}|nanya soal {iobj}|dateng ke acara|ketemu temen lama|liburan ke bali|ikut kelas|meeting {span}|daftar kerja|nelpon bank|ngopi di depan|buru buru ke stasiun|sampe rumah|main game {span}|bayar kosan|baca buku".split("|"),
+    "span": "dua jam|tiga jam|sejam|satu jam|setengah jam|lima menit|berjam jam|berhari hari|berminggu minggu|berbulan bulan|bertahun tahun|seminggu|dua minggu|sebulan|tiga bulan|setahun|dari pagi|dari tadi|dari kemarin|dari semalem|dari minggu lalu|dari tahun lalu|seharian|semaleman|lama|sampe malem".split("|"),
+    "iwhen": "tadi|tadi pagi|tadi siang|tadi malem|kemarin|kemaren|semalem|hari ini|besok|minggu lalu|bulan lalu|tahun lalu|barusan|sekarang|dari pagi|pagi pagi|abis itu|akhir pekan|hari senin|waktu itu|akhir bulan|bulan ini|minggu ini".split("|"),
+    "iobj": "laptop|hp|motor|mobil|kipas|kulkas|sepatu|baju|celana|tas|buku|kamera|headset|charger|printer|kursi|meja|lampu|paket|kopi|makanan|minum|obat|jaket|helm|kasur|payung|kunci|kabel|sepeda|aplikasi|game|wifi|cucian|kereta|bus|ojek|lift|pesenan|orderan|website|tv|rice cooker|kompor|harga|air|listrik".split("|"),
+    "ijoin": "terus|terus|tapi|tapi|dan|trus|abis itu|jadi|soalnya|karena|padahal|sekarang|pas|eh|sampe sekarang|makanya|sambil|udah gitu|ternyata".split("|"),
+    "iopen": "jujur|sumpah|btw|jadi gini|eh|oh ya|asli|serius|menurut gue|kayaknya|sebenernya|intinya|pokoknya|nah|guys|tau gak|gini ya|ya udah".split("|"),
+    "ibad": "{iobj}nya rusak|{iobj} gue rusak|{iobj} gue rusak lagi|{iobj}nya mati|{iobj} gue mati|{iobj}nya ilang|{iobj} gue ilang|{iobj}nya telat|{iobj}nya telat {span}|{iobj}nya belum dateng|{iobj}nya {neg} dateng dateng|belum dateng juga|belum jadi juga|belum selesai juga|belum selesai selesai|belum kering|belum tidur|{iobj} gue belum kering|masih gagal|masih gagal juga|gagal lagi|tetep {neg} bisa|{neg} bisa juga|tetep error|error lagi|harus ngulang|harus ngulang dari awal|gue belum makan|gue belum tidur|gue telat|gue lupa bawa {iobj}|gue lupa bayar {iobj}|gue ketinggalan {iobj}|gue salah beli|gue salah kirim|filenya ilang|filenya keapus|duit gue ludes|harganya naik|harganya naik lagi|hujan terus|hujan lagi|macet {bgt}|{neg} ada kabar|dibatalin|ditolak lagi|tokonya tutup|warungnya tutup|udah tutup|lampunya mati|airnya mati|gue nyasar|gue jatoh|gue harus ke sana lagi|gue rugi".split("|"),
+    "tired": "capek|capek|cape|ngantuk|pusing|laper|males|lemes|pegel|sakit|bosen|stres|keringetan|sakit kepala|sakit perut|sakit pinggang|gerah".split("|"),
+    "reply": "bales|dateng|jawab|ngabarin|ngaku|nepatin janji|angkat telpon|peduli|nanya|muncul".split("|"),
+}
+FILLER = {
+    "en": """{eperson} {edid}|{eperson} {edid} {ewhen}|{eperson} {edid} {ewhen}|{ewhen} {eperson} {edid}|i have been {edoing} for {espan}|i have been {edoing} for {espan}|i've been {edoing} since {ewhen}|been {edoing} {ewhen}|we were {edoing} for {espan}|we were {edoing} {ewhen}|i was {edoing} {ewhen}|i spent {espan} {edoing}|it took {espan}|it took {espan} to get there|just got out of a meeting|just got home|the {eobj} {eis}|my {eobj} {eis}|the {eobj} went down {ewhen}|{eperson} never {edid}|{eperson} always talks about the {eobj}|i don't know what happened|i don't know what happened to my {eobj}|i don't understand it|i still have to {edo}|i just wanted to {edo}|you know how it is|you asked me about the {eobj}|you should see the {eobj}|you can have my {eobj}|there was a {eobj} at the store|it could have been an email|it was supposed to be easy|nobody was there|they never called back|it's not even {ewhen}|this is the third {eobj} this year|we have one more week|it was {eadj}|it was {eadj} {ewhen}|the {eobj} was {eadj}|{ebad}""",
+    "id": """{iperson} {idid}|{iperson} {idid} {iwhen}|{iwhen} {iperson} {idid}|{iwhen} {iperson} {idid}|{iperson} udah {idid}|{iperson} udah {idid} {span}|{iperson} baru {idid}|{iperson} baru aja {idid}|{iperson} lagi {idid}|{iperson} mau {idid}|{iperson} belum {idid}|abis {idid}|{iwhen} abis {idid}|gue udah kerjain ini {span}|gue udah coba {span}|udah {span}|nunggu {span}|udah nunggu {span}|{iobj}nya {adj}|{iobj} gue {adj}|{iobj} gue udah {span}|{iperson} bilang {iobj}nya {adj}|{iperson} bilang besok|{iperson} janji mau dateng|katanya sih {iwhen}|gue {neg} tau kenapa|{neg} ada yang tau|masih ada {iobj} di rumah|ini {iobj} kedua bulan ini|harusnya sih gampang|{you} tau {iobj} gue {neg}|{you} jadi {idid} {neg}|gue ceritain ke {you} ya|rumahnya jauh|filmnya {span}|perjalanannya {span}|masih {span} lagi|{ibad}""",
+}
+
+
+def filler(lang, rng, most=2):
+    """One or two everyday sentences, joined the way people type them."""
+    e = "e" if lang == "en" else "i"
+    out = say(rng.choice(FILLERS[lang]), rng)
+    for _ in range(rng.randint(0, most - 1)):
+        out += rng.choice([" {%sjoin} " % e, " {%sjoin} " % e, ", {%sjoin} " % e, ". ", ", "]) + rng.choice(FILLERS[lang])
+    if rng.random() < .2:
+        out = "{%sopen} " % e + out
+    return say(out, rng)
+
+
+def longer(text, lang, rng, before=.8, after=.3):
+    """Put everyday sentences around a finished message. {S} marks stay as they are."""
+    e = "e" if lang == "en" else "i"
+    r = rng.random()
+    if r < before:
+        glue = rng.choice([". ", ". ", ", ", " ", " {%sjoin} " % e, " {%sjoin} " % e, ", {%sjoin} " % e, ". {%sopen} " % e, "! "])
+        text = filler(lang, rng) + say(glue, rng) + text
+    if r > 1 - after:
+        text += say(rng.choice([". ", ", ", " ", " {%sjoin} " % e, " {%sjoin} " % e]), rng) + filler(lang, rng, 1)
+    return text
+
+
+# The swear as a noun, in front of a noun, or as a sigh after something went wrong.
+CLAUSES["en"]["THING"] += [(["shit"], """the {S} {eis}|the {S} {eis}|the {S} {eis}|the {S} {eis} {ewhen}|that {S} {eis}|this {S} {eis}|this {S} {eis}|the {S} inside {eis}|the {S} in the {eobj} {eis}|the {S} they sell {eis}|the {S} we bought {eis}|the {S} he said was {eadj}|i can't {edo} with this {S}|i don't understand this {S}|i still don't get this {S}|i need this {S} done|fix this {S}|tired of this {S}|so tired of this {S}|why is this {S} so {eadj}|they said the {S} {eis}|turns out the {S} {eis}|i paid for this {S}|i did all that {S}|i can't believe this {S} {eis}|who put this {S} here|i worked on this {S} for {espan}|told us the {S} {eis}""")]
+CLAUSES["en"]["VERY"] += [(["fucking", "fucking", "damn", "goddamn"], """this {S} {eobj} {eis}|this {S} {eobj} {eis}|the {S} {eobj} {eis}|the {S} {eobj} {eis}|my {S} {eobj} {eis}|that {S} {eobj} {eis}|this {S} {eobj}|the {S} {eobj}|fix the {S} {eobj}|another {S} {eobj}|it's the {S} {eobj} again|where is the {S} {eobj}|i hate this {S} {eobj}|open the {S} {eobj}|turn off the {S} {eobj}|i am so {S} {eadj}|i am so {S} {eadj} for {eperson}|we are so {S} {eadj}|i was so {S} {eadj}|it was so {S} {eadj}|it is driving me {S} {eadj}|this is {S} {eadj}|{eperson} is so {S} {eadj}|this whole {S} {eobj} {eis}""")]
+CLAUSES["en"]["OOPS"] += [(["fuck", "shit", "damn", "dammit"], """{ebad} {S}|{ebad} {S}|{ebad}, {S}|{ebad}, {S}|{ebad}. {S}|{ebad}. {S}|{S} {ebad}|{S}, {ebad}|oh {S} {ebad}|ah {S} {ebad}|{ebad} oh {S}|{ebad}, {S} {ebad}""")]
+CLAUSES["en"]["MAD"] += [(["pissed"], """i am so {S} at {eperson}|i am {S} at {eperson}|i am really {S} at you|{eperson} is so {S} at me|now i am {S}|she is {S} at you""")]
+CLAUSES["id"]["MAD"] += [(INSULT, """dia emang {S}|mereka semua {S}|emang {S} tuh orang|tuh {S} {hurt} temen gue|orang {bad} kayak gitu emang {S}|dia {bad} {bgt} {S}|{S} mereka {bad} semua|dia {hurt} gue {S}|dia {hurt} orang terus {S}|{S} dia {neg} {reply}|{S} emang dia|{S} tuh orang {bad}|bisa bisanya dia {hurt} gue {S}|{S} orang kayak gitu|masih aja {bad} {S}""")]
+CONTEXT["id"]["MAD"] += """
+dia {hurt} gue|dia {bad} {bgt}|mereka {bad} semua|dia udah janji|dia {neg} {reply} sama sekali|orang itu {bad}|mereka {hurt} temen gue|{neg} ada yang tanggung jawab|dia ngambil {loss} gue|mereka cuma mikirin duit"""
+CLAUSES["id"]["OOPS"] += [(EXCL, """{ibad} {S}|{ibad} {S}|{ibad}, {S}|{ibad}, {S}|{ibad}. {S}|{S} {ibad}|{S} {ibad}|{S}, {ibad}|aduh {S} {ibad}|{S} {tired} {bgt}|{S} {tired} {bgt}|{S} {tired} {bgt} gue|{S} gue {tired} {bgt}|{S} {tired} gue|{S} badan gue {tired}|nunggu {span} {S} {ibad}|udah {span} {S} {ibad}|{idid} {span} {S} {ibad}""")]
+CLAUSES["id"]["KEEP"] += [
+    (["anjing", "monyet"], """{see} {S}|{see} {S} {look}|{see} {S} {look} di {place}|{see} {S} {look} {good} {bgt}|{see} {S} {look} yang {good} {bgt}|{see} {S} yang lagi {doing_id}|{S} {look} itu {doing_id}|ada {S} {look}|ada {S} {doing_id} di {place}|di {place} banyak {S}|di {place} ada {S} {look}|{S} {look} yang {doing_id}"""),
+    (["babi"], """{see} {S} di kandang|{see} {S} {look} di kandang|makan {S} {dish} di {place}|{iperson} makan {S}|{iperson} beli {S} {dish}|{iperson} masak {S} {dish}|menunya {S} {dish}|di {place} ada yang jual {S}"""),
+]
+SLOTS |= {"see": "ketemu|liat|ngeliat|nemu|ada|papasan sama|main sama|foto sama|dikejar|nolongin|ngasih makan".split("|"),
+          "look": "kecil|gede|besar|putih|item|coklat|liar|tua|gemuk|kurus|lucu".split("|"),
+          "doing_id": "tidur|lari|makan|main|duduk|jalan|gonggong|nyebrang|berantem|minum|ngejar kucing".split("|")}
+CLAUSES["id"]["THING"] += [
+    (["memek", "kontol"], """{S} basah|{S} becek|{S} besar|{S} gede {bgt}|{S} sempit|{S} tembem|{S} mulus|{S} cewek|{S} cowok|{S} tante|{S} istri|{S} suami|video {S}|gambar {S}|kirim foto {S}|pap {S}|pengen {S}|mikirin {S}|ngomongin {S}|jual {S}|lubang {S}|{S} dia {size_id}|{S}nya {size_id}|main {S}|sakit di {S}|kata {S}|jorok ngomongin {S}|yang ada di otaknya cuma {S}"""),
+    (["ngentot"], """{S} sama {who}|{S} sama {who} di {place}|{S} di {place}|diajak {S}|ngajak {S} {who}|suka {S}|hobi {S}|sering {S}|enak {S}|kebanyakan {S}|cerita {S}|bokep {S}|nonton video {S}|sange pengen {S}|cuma mau {S}|udah pernah {S}|{S} tiap malem|{S} sebelum nikah|mikirnya {S} mulu|{S} terus sama {who}|ketauan {S} di {place}"""),
+    (["lonte"], """{S} di {place}|jadi {S}|kerja jadi {S}|banyak {S} di {place}|{S} online|{S} murah|{S} mahal|tarif {S}|harga {S}|cari {S}|nyewa {S}|pesen {S}|para {S}|cewek {S}|dandan kayak {S}|baju kayak {S}|{S} sama pelanggannya|razia {S}|langganan {S}|{S} pinggir jalan|dikira {S}|dibilang {S}"""),
+    (["bacot"], """{S} orang|{S} netizen|{S} tetangga|kebanyakan {S} doang|modal {S}|menang {S}|{S}nya gede"""),
+]
+SLOTS |= {"size_id": "gede|kecil|besar|panjang|gatel|sakit|bersih|bau".split("|"), "who": "pacarnya|istrinya|suaminya|mantan|selingkuhan|cewek|cowok|tante|orang lain|temennya".split("|")}
+CLAUSES["id"]["WOW"] += [(EXCL, """{S} {iobj}nya {good} {bgt}|{S} {good} {bgt} {iobj}nya|{S} {iobj}nya {wadj}|{S} {wadj} {bgt} {iobj}nya|{S} baru tau gue|{S} ternyata {good}""")]
+CLAUSES["id"]["TAG"] += [(EXCL, """{iobj}nya {adj} {bgt} {S}|{adj} {bgt} {S}|{iobj} gue {adj} {S}|tapi {good} {bgt} {S}|jadi {adj} {bgt} {S}""")]
+
 # Clauses that say nothing about mood themselves. Trained heavily with a clear mood beside
 # them, so the neighbouring words are what decides.
 MOOD_ONLY = ["{S} {you}", "ah {S} {you}", "{S}", "ah {S}", "dasar {S}", "{S} emang {you}", "emang {S} {you}", "{you} {S}", "{S} {you} ya", "{S} {you} ah", "{you} emang {S}", "{S} {you} emang"]
+
+
+BLUNT = .15
 
 
 def mood_pair(rng, forms, written=None):
@@ -232,13 +323,21 @@ def mood_pair(rng, forms, written=None):
         text = fill(clause, rng) + rng.choice(["", "", ".", "!"])
         w, i = rng.choice(forms[lemma]), text.index("{S}")
         return text.replace("{S}", w), i, i + len(w), lemma, sense
+    if rng.random() < BLUNT:    # an everyday story, then an insult: with nothing friendly around, it is meant
+        lemma = rng.choice(["anjing", "babi", "monyet", "bangsat", "kontol", "goblok", "bajingan", "asu", "setan", "kampret", "fuck"])
+        clause = "{S} you" if lemma == "fuck" else rng.choice(["{S} {you}", "dasar {S}", "emang {S}", "{S} emang", "{you} {S}", "{S} semua", "{S} {bgt}", "{S}"][:8 if lemma not in ("anjing", "kontol") else 6])
+        text = longer(say(clause, rng), "id", rng, before=.85, after=.5)
+        w, i = rng.choice(forms[lemma]), text.index("{S}")
+        return text.replace("{S}", w), i, i + len(w), lemma, "MAD"
     sense = rng.choice(["MAD", "BANTER"])
     lemma = rng.choice(["anjing", "anjing", "babi", "monyet", "bangsat", "kontol", "goblok", "memek", "bajingan", "asu", "setan", "kampret", "sialan", "tai"])
-    said = [fill(rng.choice(MOOD_CLAUSES[sense]), rng) for _ in range(rng.choice([1, 1, 1, 2]))]
+    said = [say(rng.choice(MOOD_CLAUSES[sense]), rng) for _ in range(rng.choice([1, 1, 1, 2]))]
     if written and rng.random() < .5:            # a sentence from data/mood_id.jsonl instead
         said = [rng.choice(written[sense])]
     if rng.random() < .25:
         said.insert(0, fill(rng.choice(split(CONTEXT["id"]["NEUTRAL"])), rng))
+    if rng.random() < .3:                        # a longer story: everyday sentences, then the mood
+        said.insert(0 if rng.random() < .75 else len(said), filler("id", rng))
     clause = fill(rng.choice(MOOD_ONLY), rng)
     parts = said + [clause] if rng.random() < .85 else [clause] + said
     text = parts[0]
@@ -268,6 +367,14 @@ def fill(t, rng):
     return re.sub(r"\{(\w+)\}", lambda m: m.group() if m.group(1) == "S" else rng.choice(SLOTS[m.group(1)]), t)
 
 
+def say(t, rng):
+    """Fill slots that can hold other slots."""
+    while re.search(r"\{[a-z]", t):
+        t = fill(t, rng)
+    return t
+
+
+FILLERS = {l: split(b) for l, b in FILLER.items()}
 MOOD_CLAUSES = {m: split(CONTEXT["id"][m]) for m in ("MAD", "BANTER")}
 
 
@@ -275,21 +382,31 @@ def pick(d, rng):
     return rng.choices(list(d), list(d.values()))[0]
 
 
+LONG = .45      # how many messages get everyday sentences around them
+
+
+MIXED = .12     # how many English clauses sit in an Indonesian message
+
+
 def sentence(lang, sense, lemma, clause, rng):
+    if lang == "en" and rng.random() < MIXED:     # English swears turn up in Indonesian messages too
+        lang = "id"
     mood = pick(MOODS[sense], rng)
     if clause in AMBIGUOUS and sense == "MAD":
         mood = "MAD"
     sep = lambda: rng.choice([" ", " ", ", ", ". ", ". ", "! ", "? "])
-    out = fill(clause, rng)
+    out = say(clause, rng)
     if mood:
         side = rng.random()
-        n = lambda: sep().join(fill(rng.choice(split(CONTEXT[lang][mood])), rng) for _ in range(rng.choice([1, 1, 2])))
+        n = lambda: sep().join(say(rng.choice(split(CONTEXT[lang][mood])), rng) for _ in range(rng.choice([1, 1, 2])))
         if side < .75 or (clause in AMBIGUOUS and sense == "MAD"):
             out = n() + sep() + out
         if side >= .65:
             out = out + sep() + n()
     if rng.random() < .15 and sense not in ("KEEP", "THING"):
         out = re.sub(r"\{S\}", "{S},", out, count=1)
+    if rng.random() < LONG:
+        out = longer(out, lang, rng)
     return out + rng.choice(["", "", "", ".", "!", "?"]).replace("?", "?" if sense in ("KEEP", "WOW", "TAG") else "")
 
 

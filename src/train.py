@@ -7,19 +7,20 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).parent))
 from evaluate import main as evaluate
-from grammar import generate, mood_pair
+from grammar import generate, longer, mood_pair
 from lexicon import DEFAULT, K, LEMMAS, PHRASE_WORDS, SENSES, SURFACE, allowed
 from model import BUCKETS, CAP, LEFT, RIGHT, STATES, STRETCHED, window
 from tokens import SWEAR, UNK, tokenize
 
 ROOT = Path(__file__).parent.parent
-SEED = int(sys.argv[1]) if sys.argv[1:] else 0
+SEED = int(sys.argv[1]) if sys.argv[1:] else 2
 rng = random.Random(SEED)
 torch.manual_seed(SEED)
+torch.use_deterministic_algorithms(True)      # same seed, same model
 VOCAB, EPOCHS, START = 2700, 14, 18
-NOISE = 15000
-MOOD = 40000
-W_GEN, W_TWEET, REG, N = 4.0, 1.5, 2, 120000
+NOISE = 25000
+MOOD = 18000
+W_GEN, W_TWEET, REG, N = 4, 1.5, 2, 150000
 KEEP_MARGIN = 2.5   # leaving a real swear on screen is the worst mistake, so "literal" must win clearly
 
 forms = {l: v[1].split() for l, v in LEMMAS.items()}
@@ -37,20 +38,33 @@ rng.shuffle(good)
 cut = len(good) // 6
 (ROOT / "build/heldout.jsonl").write_text("\n".join(json.dumps(r) for r in good[:cut]))
 print("teacher sentences kept", len(good), "held out", cut)
-rows += [(r["text"], r["start"], r["lemma"], r["sense"], W_GEN) for r in good[cut:]]
+
+
+def stretched(text, start, lang):
+    """The same message with everyday sentences around it (see LONG in grammar.py)."""
+    if rng.random() > .4:
+        return text, start
+    out = longer(text[:start] + "{S}" + text[start:], lang, rng)
+    return out.replace("{S}", ""), out.index("{S}")
+
+
+rows += [(*stretched(r["text"], r["start"], r["src"]), r["lemma"], r["sense"], W_GEN) for r in good[cut:]]
 
 tweets = ROOT / "data/tweets_train_en.jsonl"
 if tweets.exists():
     use = [r for r in map(json.loads, open(tweets)) if r["teacher"]]
-    rows += [(r["text"], r["start"], r["lemma"], r["teacher"], W_TWEET) for r in use]
+    rows += [(*stretched(r["text"], r["start"], "en"), r["lemma"], r["teacher"], W_TWEET) for r in use]
     print("real English tweets", len(use))
 
 # Shuffled words carry no meaning, so the answer there is the swear's usual meaning.
-# This stops single unfamiliar words from swinging the result.
-pool = [w for t, *_ in rng.sample(rows, 12000) + rows[N + MOOD:] for w in t.split()]
+# This stops single unfamiliar words from swinging the result. Fills the whole window the reader sees.
+ENGLISH = list(LEMMAS)[list(LEMMAS).index("fuck"):]
+pool = {True: [], False: []}
+for t, _, l, *_ in rng.sample(rows, 24000) + rows[N + MOOD:]:
+    pool[l in ENGLISH] += t.split()
 for _ in range(NOISE):
     l = rng.choice(list(LEMMAS))
-    left, right = [" ".join(rng.choices(pool, k=rng.randint(0, 9))) for _ in range(2)]
+    left, right = [" ".join(rng.choices(pool[l in ENGLISH], k=rng.randint(0, side))) for side in (LEFT, RIGHT)]
     left += " " * bool(left)
     rows.append((left + forms[l][0] + " " + right, len(left), l, DEFAULT[l], 1.0))
 

@@ -61,10 +61,10 @@ Here are the real totals for the same four words after two different openings:
 
 | Before "ah anjing lu" | literal | surprise | filler | intensifier | oops | joking | angry | Font shows |
 |---|---|---|---|---|---|---|---|---|
-| wkwk | 2 | 9 | 21 | 10 | 11 | **32** | 24 | ah **dasar** lu |
-| gue marah. | 5 | 7 | 19 | 9 | 11 | 23 | **29** | ah **gitu** lu |
+| wkwk | 3 | 8 | 19 | 3 | 10 | **33** | 23 | ah **dasar** lu |
+| gue marah. | 4 | 3 | 17 | 7 | 10 | 25 | **28** | ah **gitu** lu |
 
-So is it a model or just a table? Both, honestly. It's a linear model that was trained, but once trained it's a table of 151,256 small numbers (7 distances x 2,701 words x 8 meanings), and about half of them are zero.
+So is it a model or just a table? Both, honestly. It's a linear model that was trained, but once trained it's a table of 151,200 small numbers (7 distances x 2,700 words x 8 meanings), and about 40% of them are zero.
 
 It looks at 14 words before the swear and 7 after. If two softer words fit equally well, the other words in the sentence decide which one you get, so "what the fuck" is *freak* and "where the fuck" is *flip*.
 
@@ -85,7 +85,7 @@ flowchart TD
     G --> H["gue marah. ah gitu lu"]
 ```
 
-In total that's 1,020 groups of rules and 4,598 invisible glyphs, all removed before you see anything. [src/build_font.py](src/build_font.py) writes all of it.
+In total that's 1,031 groups of rules and 4,597 invisible glyphs, all removed before you see anything. [src/build_font.py](src/build_font.py) writes all of it.
 
 A few pairs were too specific for voting, so they're plain hand-written rules. "ah" + swear becoming "ah elah" is one of them.
 
@@ -99,27 +99,38 @@ A few pairs were too specific for voting, so they're plain hand-written rules. "
 
 The last idea is borrowed from Slop Sans. They compared AI writing with human writing to find phrases that give AI away, and we compared abusive tweets with clean ones. The list now has 437 spellings, plus stretched ones like "anjirrr".
 
-**The training sentences.** About 170,000 of them:
+**The training sentences.** About 200,000 of them:
 
 - most come from templates we wrote, like "this {swear} is {adjective}", filled with random words ([src/grammar.py](src/grammar.py))
 - angry and joking Indonesian sentences, and some extra chat sentences, written by Qwen3.5-9B running locally
 - English tweets from [Davidson et al.](https://github.com/t-davidson/hate-speech-and-offensive-language)
 - shuffled nonsense, so one unknown word can't swing the result
 
-The font was built with [Claude Code](https://claude.com/claude-code). Claude also wrote most of the templates and labelled the tweets, so keep that in mind when you read the scores below.
+**The training.** Every vote starts at zero. We show the model a sentence where we already know the meaning, let it add up the votes, and check who won. If "joking" won but the answer was "angry", the votes of the words in that sentence get nudged a little towards angry. Do that 14 times over all the sentences and "marah" ends up voting angry by itself, nobody typed that number in.
+
+Two tricks made it work inside a font:
+
+- **Round while training, not after.** A font can only add whole numbers, so the model always scores with the rounded votes. Otherwise it learns 2.4 and 2.6 and falls apart when both get rounded.
+- **Hide words at random.** Sometimes a word is swapped for "unknown", and sometimes everything before a certain point disappears, because that's what a line break does to a font.
+
+The first version was also bad at long sentences. "I have been working on this project for months. this shit is fucking annoying" came out as "this heck". Boring words like "still" had only ever shown up next to one mood, so they picked up a vote they didn't deserve, and in a long sentence those add up. The fix was putting everyday filler sentences around the examples, whatever the mood.
+
+Claude also wrote most of the templates and labelled the tweets, so keep that in mind when you read the scores below.
 
 ## 5. Does it work?
 
 | Test | Score |
 |---|---|
-| Does it notice the swear? (real tweets it never trained on) | 105 of 107 |
-| Does it pick the right meaning? English tweets | 44 of 59 |
-| Does it pick the right meaning? Indonesian tweets | 26 of 57 |
-| Angry or joking, from one Indonesian sentence before "ah anjing lu" | 74 of 91 |
-| Chat sentences we wrote ourselves (and tuned on, so take it lightly) | 92 of 96 |
+| Does it notice the swear? (real tweets it never trained on) | 106 of 107 |
+| Does it pick the right meaning? English tweets | 46 of 59 |
+| Does it pick the right meaning? Indonesian tweets | 41 of 57 |
+| Angry or joking, from one Indonesian sentence before "ah anjing lu" | 71 of 91 |
+| Chat sentences we wrote ourselves (and tuned on, so take it lightly) | 93 of 96 |
 | Does the font draw exactly what the model says? | 4,008 of 4,008 |
 
-Frankly, Indonesian tweets are the weak spot. If you always guessed "angry" you'd get 32 of those 57 right, so there it does worse than guessing! It nearly always notices the swear, but joking and angry look very similar when you only count words. When there's a clear sentence before the swear (the "ah anjing lu" test), it does a lot better. In English, always guessing "angry" gets 35 of 59, so there it really is reading the sentence.
+If you always guessed "angry" you'd get 35 of the 59 English ones and 32 of the 57 Indonesian ones, so it really is reading the sentence. Frankly, these are small tests, and training the same thing again with a different random seed moves the scores by a few points.
+
+It still gets things wrong. "gue udah bantuin lu pindahan seharian tapi lu gak bilang makasih sama sekali, babi lu" is clearly angry (I helped you move all day and you didn't even say thanks), and it thinks we're joking.
 
 ## What it can't do
 
@@ -148,7 +159,7 @@ Want your own words? Edit [src/lexicon.py](src/lexicon.py), then:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install torch fonttools brotli uharfbuzz playwright imageio-ffmpeg
+.venv/bin/pip install torch numpy fonttools brotli uharfbuzz playwright imageio-ffmpeg
 .venv/bin/python src/train.py          # writes build/model.json
 .venv/bin/python src/build_font.py     # model -> font
 .venv/bin/python src/check_font.py     # does the font agree with the model?
