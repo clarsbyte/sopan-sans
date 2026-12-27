@@ -4,7 +4,7 @@ A font that stops you from cursing. *Sopan* means polite in Indonesian.
 
 [![Demo: typing swears and watching the font swap them](docs/demo.gif)](https://sopansans.clarissabuilds.com)
 
-**[Try it here](https://sopansans.clarissabuilds.com)** · [download the font](dist/SopanSans.ttf)
+**[Try it here](https://sopansans.clarissabuilds.com)** · [download the font](dist/SopanSans.ttf) · [video](dist/sopan-sans-demo.mp4)
 
 There is no app, no extension and no server. You type "what the fuck", the font draws "what the freak", and the red squiggle tells you it did something. It works in Indonesian and English, and it reads the rest of the sentence before it picks a word:
 
