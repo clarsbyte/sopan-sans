@@ -1,0 +1,111 @@
+# Hand-written test sentences. Never used for training. [word] <tab> acceptable meanings.
+# --- the four from the brief
+what the [fuck]	WOW
+kok gitu [anjir]	TAG
+gue udah muak ya sama lu. ah [anjing] lu	MAD
+lu mau makan [babi]	KEEP
+ah [babi]	TAG
+# --- Indonesian: literal
+[anjing] tetangga gue gonggong mulu semalem	KEEP
+gue pengen pelihara [anjing] tapi nyokap alergi	KEEP
+kemarin nemu [anjing] kecil di depan kosan	KEEP
+sate [babi] di deket kantor enak banget	KEEP
+gue gak makan [babi] ya, halal aja	KEEP
+di ragunan ada [monyet] nyolong pisang	KEEP
+nonton film [setan] sendirian serem banget	KEEP
+[anjing] ras golden itu pinter	KEEP
+tadi [babi] gulingnya habis duluan	KEEP
+vaksin [anjing] di dokter hewan berapa ya	KEEP
+# --- Indonesian: surprise, filler, intensifier
+[anjing] keren banget motornya	WOW
+[anjir] gue baru sadar besok libur	WOW
+[anjir] serius lu dapet tiketnya?	WOW
+[jancok] apik tenan iki	WOW
+[babi] kaget gue	WOW
+seru banget [anjing] konsernya	TAG
+gue ngantuk banget [anjir]	TAG
+mahal banget [anjir] kopinya	TAG
+iya juga ya [anjing]	TAG
+kok bisa sih [anjir]	TAG
+lucu [anjir]	VERY|TAG
+capek [anjing]	VERY|TAG
+# --- Indonesian: oops
+[anjing] dompet gue ketinggalan	OOPS
+aduh [anjir] lupa bawa charger	OOPS
+[kontol] laptop gue mati pas lagi ngerjain tugas	OOPS
+gue [goblok] banget salah kirim chat ke bos	OOPS
+[bangsat] ketinggalan kereta lagi gue	OOPS
+# --- Indonesian: friendly
+wkwkwk [anjing] lu bisa aja	BANTER
+haha [goblok] lu, sini gue traktir	BANTER
+wkwk dasar [monyet], kangen gue sama lu	BANTER
+[tolol] banget sih lu wkwkwk ngakak gue	BANTER
+hahaha [bangsat] lu lucu banget	BANTER
+[babi] lu wkwk makan mulu	BANTER
+happy birthday [anjing], sehat selalu ya bro	BANTER
+# --- Indonesian: angry
+balikin duit gue [anjing]	MAD
+lu tuh gak pernah mikirin perasaan gue ya, [bangsat]	MAD
+[kontol] lu, jangan hubungin gue lagi	MAD
+dasar [babi], penipu lu	MAD
+lu pikir gue takut sama lu [anjing]	MAD
+kerja gak becus, [goblok] banget lu	MAD
+udah gue bilang jangan sentuh barang gue [tolol]	MAD
+pergi lu [bajingan], gue benci sama lu	MAD
+gue kecewa banget sama lu. [monyet] lu	MAD
+[memek] lu, tukang bohong	MAD
+diem lu [anjing], gue capek dengerin alasan lu	MAD
+[bacot] lu, gak usah ikut campur	MAD
+# --- Indonesian: body
+[kontol] gue gatel abis cukur	THING
+nginjek [tai] kucing di teras	THING|KEEP
+# --- English: literal
+my [dick] joke was about moby [dick]	KEEP|THING
+the vet said the [bitch] had six puppies	KEEP
+the [cock] crowed at sunrise on the farm	KEEP
+heaven and [hell] in the bible	KEEP
+uncle [dick] is coming for dinner	KEEP
+the [pussy] cat slept on the sofa	KEEP
+# --- English: surprise
+holy [shit] you got the job	WOW
+[damn] that sunset is gorgeous	WOW
+oh [shit] is that really him	WOW
+who the [hell] is calling this late	WOW
+[shit] that was amazing	WOW
+# --- English: intensifier
+this pizza is [fucking] amazing	VERY
+it is cold as [fuck] outside	VERY
+that was a [damn] good movie	VERY
+i am so [fucking] tired	VERY
+funny as [hell]	VERY
+they bought a big [ass] house	VERY
+# --- English: oops
+[fuck] i forgot my keys	OOPS
+[shit] i left the oven on	OOPS
+oh [fuck] i sent it to my boss	OOPS
+we are [fucked], the deadline was yesterday	OOPS
+[damn] i missed the bus again	OOPS
+# --- English: friendly
+hey [bitch] i miss you, brunch on sunday?	BANTER
+lol you [asshole], that was hilarious	BANTER
+haha [fuck] you, i love you man	BANTER
+happy birthday [bitch], love you so much	BANTER
+you lucky [bastard], congrats on the promotion	BANTER
+lmao you absolute [dick], i cant stop laughing	BANTER
+# --- English: angry
+[fuck] you, never talk to me again	MAD
+you lied to me again. [fuck] you	MAD
+get out of my house you [bitch]	MAD
+stop being such a [dick] to your sister	MAD
+he is an [asshole] and i hate him	MAD
+you are a selfish [bastard] and we are done	MAD
+i am so [pissed] at you right now	MAD
+shut your mouth you [fucking] liar	MAD|VERY
+she stole my money that [bitch]	MAD
+# --- English: thing
+i have so much [shit] to do today	THING
+move your [shit] off my desk	THING
+my [ass] hurts from sitting all day	THING
+he fell on his [ass] at the rink	THING
+do you guys sell gym [shit] here	THING
+i need to take a [piss]	THING

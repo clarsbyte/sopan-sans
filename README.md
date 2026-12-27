@@ -1,0 +1,167 @@
+# Sopan Sans
+
+A font that stops you from cursing. *Sopan* means polite in Indonesian.
+
+[![Demo: typing swears and watching the font swap them](docs/demo.gif)](https://sopan-sans.vercel.app)
+
+**[Try it here](https://sopan-sans.vercel.app)** · [download the font](dist/SopanSans.ttf) · [video](dist/sopan-sans-demo.mp4)
+
+There is no app, no extension and no server. You type "what the fuck", the font draws "what the freak", and the red squiggle tells you it did something. It works in Indonesian and English, and it reads the rest of the sentence before it picks a word:
+
+| You type | You see | Why |
+|---|---|---|
+| kok gitu anjir | kok gitu **cuy** | slang, like "bro" |
+| wkwk ah anjing lu | wkwk ah **dasar** lu | joking |
+| gue marah. ah anjing lu | gue marah. ah **gitu** lu | same words, but angry |
+| ah babi | ah **elah** | a swear |
+| lu mau makan babi | lu mau makan babi | actual pork, so leave it alone! |
+| shit i forgot my keys | **shoot** i forgot my keys | oops |
+| this shit is annoying | this **stuff** is annoying | here it's a thing |
+
+It started when I saw [Slop Sans](https://github.com/context-dot-dev/slopsans), a font that underlines AI slop. Intuitively, if a font can *notice* a phrase, it can also *replace* it. So, can a font clean up my language?
+
+If you just want to use it, scroll to [Setup](#setup). Otherwise, let's start with the easy part.
+
+## 1. How can a font replace a word?
+
+You know how some fonts turn `->` into a nice arrow? That's a ligature. Fonts can carry small rules (called GSUB, for glyph substitution) that say "when you see these shapes in a row, draw this other shape instead". Your text never changes, only the drawing does.
+
+So the simplest version is one rule per swear:
+
+```
+f u c k  ->  f r e a k
+```
+
+Awesome, so that's a font that censors you. Each new letter also gets a piece of red squiggle under it, which is just another (coloured) glyph.
+
+But then "lu mau makan babi" (do you want to eat pork?) gets censored too, and "this shit is annoying" becomes "this shoot is annoying". The same swear needs a different word in a different sentence, so we need context.
+
+## 2. How does it know the context?
+
+A font can't run a neural network. Funnily enough, it *can* count, and that turns out to be enough.
+
+First, we gave every swear up to eight possible meanings, and each meaning has its own softer words:
+
+| Meaning | Example | Softer word |
+|---|---|---|
+| literal | gue pelihara anjing (I have a dog) | left alone |
+| surprise | what the fuck | freak, heck |
+| filler | kok gitu anjir | cuy, bro |
+| intensifier | this is so fucking good | freaking, flipping |
+| oops | shit i forgot my keys | shoot, crud |
+| joking | wkwk ah anjing lu | dasar |
+| angry | gue marah. ah anjing lu | gitu |
+| a thing | this shit is annoying | stuff |
+
+Then every nearby word votes. "wkwk" (haha) votes for joking, "marah" (angry) votes for angry, "makan" (eat) votes for literal. Each vote is a whole number from -7 to 7, and a word right next to the swear votes differently from one ten words away. We add up the votes, and the highest total wins:
+
+$$\text{score}(m) = b_{\text{swear},\,m} + \sum_{w \,\in\, \text{nearby words}} W_{\text{distance}(w),\; w,\; m}$$
+
+Here are the real totals for the same four words after two different openings:
+
+| Before "ah anjing lu" | literal | surprise | filler | intensifier | oops | joking | angry | Font shows |
+|---|---|---|---|---|---|---|---|---|
+| wkwk | 2 | 9 | 21 | 10 | 11 | **32** | 24 | ah **dasar** lu |
+| gue marah. | 5 | 7 | 19 | 9 | 11 | 23 | **29** | ah **gitu** lu |
+
+So is it a model or just a table? Both, honestly. It's a linear model that was trained, but once trained it's a table of 151,256 small numbers (7 distances x 2,701 words x 8 meanings), and about half of them are zero.
+
+It looks at 14 words before the swear and 7 after. If two softer words fit equally well, the other words in the sentence decide which one you get, so "what the fuck" is *freak* and "where the fuck" is *flip*.
+
+## 3. How does a font add numbers?
+
+This is the nitty-gritty part, so feel free to skip it.
+
+GSUB rules can only swap shapes for shapes. The trick is to make invisible, zero-width shapes that *mean* something. We have 48 invisible glyphs per meaning, and each one stands for a running total from 0 to 47. "Add 3" is then just a rule that swaps glyph 20 for glyph 23, if it can see a certain word nearby.
+
+```mermaid
+flowchart TD
+    A["gue marah. ah anjing lu"] --> B["Find the words, put an invisible tag in each one"]
+    B --> C["The swear gets 8 invisible counters, one per meaning"]
+    C --> D["Each nearby word moves the counters up or down"]
+    D --> E["Compare the counters, highest one wins"]
+    E --> F["Swap the letters, add the squiggle"]
+    F --> G["Remove everything invisible"]
+    G --> H["gue marah. ah gitu lu"]
+```
+
+In total that's 1,020 groups of rules and 4,598 invisible glyphs, all removed before you see anything. [src/build_font.py](src/build_font.py) writes all of it.
+
+A few pairs were too specific for voting, so they're plain hand-written rules. "ah" + swear becoming "ah elah" is one of them.
+
+## 4. Where did the words and the training data come from?
+
+**The swear list.** The first version was too small. I typed "kok gitu anjay" and nothing happened, which is a bit embarrassing for a swear font. So we checked the list against:
+
+- the abusive word list and slang dictionary from [Ibrohim and Budi](https://github.com/okkyibrohim/id-multi-label-hate-speech-and-abusive-language-detection)
+- Wiktionary's vulgar word categories
+- 13,169 Indonesian tweets from the same authors, looking for words that show up mostly in the abusive ones
+
+The last idea is borrowed from Slop Sans. They compared AI writing with human writing to find phrases that give AI away, and we compared abusive tweets with clean ones. The list now has 437 spellings, plus stretched ones like "anjirrr".
+
+**The training sentences.** About 170,000 of them:
+
+- most come from templates we wrote, like "this {swear} is {adjective}", filled with random words ([src/grammar.py](src/grammar.py))
+- angry and joking Indonesian sentences, and some extra chat sentences, written by Qwen3.5-9B running locally
+- English tweets from [Davidson et al.](https://github.com/t-davidson/hate-speech-and-offensive-language)
+- shuffled nonsense, so one unknown word can't swing the result
+
+The font was built with [Claude Code](https://claude.com/claude-code). Claude also wrote most of the templates and labelled the tweets, so keep that in mind when you read the scores below.
+
+## 5. Does it work?
+
+| Test | Score |
+|---|---|
+| Does it notice the swear? (real tweets it never trained on) | 105 of 107 |
+| Does it pick the right meaning? English tweets | 44 of 59 |
+| Does it pick the right meaning? Indonesian tweets | 26 of 57 |
+| Angry or joking, from one Indonesian sentence before "ah anjing lu" | 74 of 91 |
+| Chat sentences we wrote ourselves (and tuned on, so take it lightly) | 92 of 96 |
+| Does the font draw exactly what the model says? | 4,008 of 4,008 |
+
+Frankly, Indonesian tweets are the weak spot. If you always guessed "angry" you'd get 32 of those 57 right, so there it does worse than guessing! It nearly always notices the swear, but joking and angry look very similar when you only count words. When there's a clear sentence before the swear (the "ah anjing lu" test), it does a lot better. In English, always guessing "angry" gets 35 of 59, so there it really is reading the sentence.
+
+## What it can't do
+
+- **It only changes how the text looks.** If you copy it, you get the swear back, and the person you're texting sees the original unless they have the font too. To change the actual text, use [dist/soften.js](dist/soften.js): `soften("kok gitu anjir")`.
+- Browsers draw one line at a time, so being angry on the previous line is forgotten.
+- "anj\*ng", "k0ntol" and other creative spellings get through.
+- Slurs are not in the list. They don't have a cute version.
+- A paragraph that is mostly swearing gets slow (about 120 ms per key at 36 swears). At that point the font is not your problem haha.
+
+## Setup
+
+**Mac:** download [SopanSans.ttf](dist/SopanSans.ttf), double click it, press Install, then pick "Sopan Sans" in any app that lets you choose a font.
+
+**Website:**
+
+```css
+@font-face { font-family: "Sopan Sans"; src: url("SopanSans.woff2") format("woff2"); }
+body { font-family: "Sopan Sans", sans-serif; }
+```
+
+Go easy on `letter-spacing`: the words still change in Chrome, but the squiggle gets small gaps.
+
+## Train
+
+Want your own words? Edit [src/lexicon.py](src/lexicon.py), then:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install torch fonttools brotli uharfbuzz playwright imageio-ffmpeg
+.venv/bin/python src/train.py          # writes build/model.json
+.venv/bin/python src/build_font.py     # model -> font
+.venv/bin/python src/check_font.py     # does the font agree with the model?
+.venv/bin/python src/build_page.py     # demo page and soften.js
+```
+
+You only need `train.py` if you change the meanings or the templates. For a new spelling of a word that's already there, start from `build_font.py`.
+
+## Data
+
+The tweets are other people's words, so they are not in this repo. The Indonesian ones are CC BY-NC-SA and were only used to find missing swears and to test, never to train. Without the English tweets `train.py` still runs, but your model will come out slightly different from mine.
+
+## Thanks
+
+- [Slop Sans](https://github.com/context-dot-dev/slopsans) for the idea and the squiggle
+- [Inter](https://github.com/rsms/inter) for the letters. Sopan Sans is under the same [SIL Open Font License](dist/OFL.txt)

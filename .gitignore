@@ -1,0 +1,12 @@
+# other people's tweets and word lists: get them from the links in the README
+data/raw/
+data/tweets_*.jsonl
+data/tweets_labels.json
+
+build/*
+!build/model.json
+!build/*.py
+.venv/
+__pycache__/
+.DS_Store
+.vercel/

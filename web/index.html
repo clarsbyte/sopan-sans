@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sopan Sans</title>
+<meta name="description" content="A font that stops you from cursing. It reads the sentence and draws a softer word, in Indonesian and English.">
+<meta property="og:title" content="Sopan Sans">
+<meta property="og:description" content="A font that stops you from cursing, in Indonesian and English.">
+<meta property="og:image" content="https://sopan-sans.vercel.app/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Layout: one huge line to type into, what was really typed under it, then lines to compare. */
+@font-face { font-family: "Sopan Sans"; src: url("/*FONT*/") format("woff2"); }
+@font-face { font-family: "FilmPlain"; src: url("/*PLAIN*/") format("woff2"); }
+:root { --paper: #fcf5e6; --ink: #12101a; --soft: #6d685c; --line: #e4d9c0; --red: #c9323a; --pick: #bfdcf9; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 17px/1.5 "FilmPlain", system-ui, sans-serif; }
+::selection { background: var(--pick); }
+main { max-width: 1240px; margin: 0 auto; padding: 24px 24px 72px; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 24px; }
+h1, h2 { font-size: 17px; font-weight: 400; }
+a { color: inherit; text-underline-offset: 4px; }
+.stage { min-height: min(56vh, 520px); display: grid; align-content: center; gap: 20px; text-align: center; padding: 32px 0 24px; }
+textarea { display: block; width: 100%; border: 0; outline: 0; background: none; color: inherit; resize: none; overflow: hidden; text-align: center; caret-color: var(--ink);
+  font: 96px/1.42 "Sopan Sans", sans-serif; font-feature-settings: "calt" 1; letter-spacing: normal; padding: 0; }
+textarea::placeholder { color: #b9af99; opacity: 1; }
+.raw { font-feature-settings: "calt" 0, "ccmp" 0; }
+#typed { color: var(--soft); min-height: 26px; overflow-wrap: anywhere; white-space: pre-wrap; } #typed s { color: var(--red); }
+.bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+button { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 999px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+button:hover { border-color: var(--ink); } button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+section { margin-top: 56px; } section p { color: var(--soft); max-width: 62ch; margin-top: 8px; }
+#pairs { margin-top: 16px; border-top: 1px solid var(--line); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; align-items: baseline; width: 100%; padding: 12px 0; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.pair:hover { background: #f6ecd6; } .pair span:first-child { color: var(--soft); }
+.pair span:last-child { font: 26px/1.5 "Sopan Sans", sans-serif; font-feature-settings: "calt" 1; }
+@media (max-width: 640px) { main { padding: 18px 18px 56px; } .pair { grid-template-columns: 1fr; } .stage { min-height: 380px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Sopan Sans</h1><nav><a href="https://github.com/clarsbyte/sopan-sans">How it works</a><a href="SopanSans.ttf" download>Download the font</a></nav></header>
+  <div class="stage">
+    <textarea id="text" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="type something rude" aria-label="Type something rude"></textarea>
+    <p id="typed" aria-live="off"></p>
+    <div class="bar">
+      <button id="own" type="button">Type your own</button>
+      <button id="reveal" type="button" aria-pressed="false">Show the original</button>
+      <button id="copy" type="button">Copy softened text</button>
+    </div>
+  </div>
+
+  <section>
+    <h2>Same word, different sentence</h2>
+    <p>Left is what was typed, right is the same text in the font. A squiggle marks every word it changed. Click a line to edit it.</p>
+    <div id="pairs"></div>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <p>The font only changes how text looks, so normal copying gives the original words. “Copy softened text” changes the words themselves.</p>
+    <p>Browsers show the font one line at a time, so a mood set on an earlier line is lost. Without any clues it makes its best guess.</p>
+  </section>
+</main>
+<script>/*SOFTEN*/</script>
+<script>
+const $ = id => document.getElementById(id), text = $("text");
+const examples = [
+  "ah babi", "lu mau makan babi", "wkwk ah anjing lu", "gue marah banget. ah anjing lu", "anjing tetangga gue gonggong mulu", "anjing dompet gue ketinggalan",
+  "kok gitu anjay", "tolol banget sih lu", "what the fuck", "where the fuck", "this is so fucking good", "this shit is annoying", "shit i forgot my keys", "holy shit you got the job",
+  "hey bitch i miss you", "get out of my house you bitch",
+];
+function fit() {                       // the longest line fills the width, so a sentence stays on one line and keeps its context
+  const wide = text.clientWidth, most = Math.min(132, wide / 5.2), pen = fit.pen ??= document.createElement("canvas").getContext("2d");
+  pen.font = '100px "FilmPlain", sans-serif';
+  const longest = Math.max(...(text.value || text.placeholder).split("\n").flatMap(l => [pen.measureText(l).width, pen.measureText(Sopan.soften(l)).width]), 1);
+  text.style.fontSize = Math.max(24, Math.min(most, wide / longest * 94)) + "px";
+  text.style.height = "auto"; text.style.height = text.scrollHeight + "px";
+}
+function show() {
+  const t = text.value, out = $("typed"); let last = 0;
+  out.replaceChildren(t ? "You typed: " : "");
+  for (const h of Sopan.find(t)) {
+    const s = document.createElement("s"); s.textContent = h.typed; s.style.textDecoration = "none";
+    out.append(t.slice(last, h.start), s); last = h.end;
+  }
+  out.append(t.slice(last)); fit();
+}
+
+// Until someone clicks, the box types by itself: real text in the real font. "|" is a pause.
+const demo = ["kok gitu anjir", "wkwk ah anjing lu", ["wkwk", "gue marah."], "ah babi", ["ah", "lu mau makan"], "what the fuck", ["what", "where"], "shit| i forgot my keys", "this shit is annoying", "this is so fucking good"];
+let running = true;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function play() {
+  for (let i = 0; running; i = (i + 1) % demo.length) {
+    const [old, fresh] = Array.isArray(demo[i]) ? demo[i] : [text.value, demo[i]], rest = text.value.slice(old.length);
+    for (let n = 1; n <= fresh.length; n++) {
+      if (!running) return;
+      if (fresh[n - 1] === "|") { await wait(1300); continue; }
+      text.value = fresh.slice(0, n).replace("|", "") + rest; show(); await wait(85);
+      while (running && document.hidden) await wait(300);
+    }
+    await wait(1900);
+  }
+}
+function stop(value) { if (running) { running = false; $("own").textContent = "Clear"; } if (value !== undefined) text.value = value; show(); }
+const own = () => { stop(""); text.focus(); };
+text.addEventListener("focus", () => { if (running) stop(""); });
+text.addEventListener("input", () => { stop(); });
+$("own").onclick = own;
+$("reveal").onclick = e => {
+  const raw = text.classList.toggle("raw"); e.target.setAttribute("aria-pressed", raw); e.target.textContent = raw ? "Soften it again" : "Show the original";
+};
+$("copy").onclick = async e => {
+  stop();
+  try { await navigator.clipboard.writeText(Sopan.soften(text.value)); e.target.textContent = "Copied"; } catch { e.target.textContent = "Couldn't copy, try again"; }
+  setTimeout(() => e.target.textContent = "Copy softened text", 1500);
+};
+for (const e of examples) {
+  const row = document.createElement("button"), a = document.createElement("span"), b = document.createElement("span");
+  row.className = "pair"; row.type = "button"; a.textContent = b.textContent = e; row.append(a, b);
+  row.onclick = () => { stop(e); text.focus(); scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  $("pairs").append(row);
+}
+addEventListener("resize", fit);
+document.fonts.load('40px "FilmPlain"').then(() => document.fonts.load('40px "Sopan Sans"')).then(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) stop("this shit is annoying"); else play();
+});
+</script>
+</body>
+</html>
