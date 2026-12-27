@@ -25,7 +25,7 @@ const Film = (() => {
     return { all, at: before.length, word: soft, marked: soft !== swear };
   }
   function select(a, b) { push({ sel: [a, b] }); T += .34; }
-  const beat = (n = 1) => { T = Math.ceil(T * 2 / n - 1e-6) * n / 2; };      // the music is 120 beats a minute, and every swap lands on one
+  const beat = (n = 1) => { T = Math.ceil(T * 2 / n - 1e-6) * n / 2; };      // swaps land on a half-second beat
   function type(before, bad, after, why) {
     if (states.length) { quiet(); select(0, 1e3); }
     line++; [pre, raw, post, swear] = ["", "", "", bad];
